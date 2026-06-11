@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>职业与天赋匹配测试</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">Career & Talent</p>
+        <h1>职业与天赋匹配测试</h1>
+      </div>
+      <button class="ghost-button" id="resetButton" type="button">重新开始</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel hero" id="homePage">
+      <div class="hero-copy">
+        <p class="eyebrow">本地职业探索工具</p>
+        <h2>基于五套职业发展理论，完成 20 个真实情境选择</h2>
+        <p>
+          本测试不参考 MBTI。题库采用 RIASEC 职业兴趣模型、Gallup 优势理论、
+          Super 职业价值观理论、SCCT 职业发展理论与 Big Five 人格理论，
+          帮助你形成一份适合内部交流和个人复盘的职业倾向报告。
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button class="primary-button" id="startButton" type="button">开始测试</button>
+        <p>约 4-6 分钟完成，数据仅保存在当前浏览器。</p>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="testPage">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Assessment</p>
+          <h2>请选择最接近你真实做法的一项</h2>
+        </div>
+        <div class="progress-box">
+          <span id="answeredCount">0</span>/20
+        </div>
+      </div>
+
+      <p class="intro-note">
+        这些题目不是判断“对错”，而是观察你在真实工作、学习和选择场景中的倾向。
+      </p>
+
+      <form id="quizForm" class="question-list"></form>
+
+      <div class="form-actions">
+        <p id="formHint">请完成全部题目后提交。</p>
+        <button class="primary-button" id="submitButton" type="submit" form="quizForm">查看结果</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="resultPage">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Result</p>
+          <h2>你的测试结果</h2>
+        </div>
+        <button class="secondary-button" id="copyButton" type="button">📋 复制我的结果</button>
+      </div>
+
+      <div class="prototype-panel">
+        <p>你的职业原型</p>
+        <h3 id="prototypeLead"></h3>
+        <div class="prototype-jobs" id="prototypeJobs"></div>
+      </div>
+
+      <div class="result-highlight">
+        <p>先说结论</p>
+        <h3 id="oneLineSummary"></h3>
+        <span id="careerIntro"></span>
+      </div>
+
+      <div class="result-section">
+        <h3>职业特征 TOP5</h3>
+        <p class="section-subtitle">根据你的答题结果，这是最符合你的五个职业特征。</p>
+        <div class="trait-list" id="scoreOverview"></div>
+      </div>
+
+      <div class="result-section">
+        <h3>你平时怎么做事</h3>
+        <div class="insight-list" id="personList"></div>
+      </div>
+
+      <div class="result-section">
+        <h3>你最容易做好的事</h3>
+        <div class="insight-list" id="strengthList"></div>
+      </div>
+
+      <div class="result-section">
+        <h3>你适合待在哪种团队里</h3>
+        <div class="insight-list" id="environmentList"></div>
+      </div>
+
+      <div class="result-section">
+        <h3>可以优先看看这些工作</h3>
+        <div class="career-list" id="careerList"></div>
+      </div>
+
+      <div class="result-section">
+        <h3>大学专业可以这样选</h3>
+        <div class="tag-list" id="majorList"></div>
+      </div>
+
+      <div class="result-section">
+        <h3>这些行业也值得了解</h3>
+        <div class="tag-list" id="industryList"></div>
+      </div>
+
+      <details class="result-section theory-box">
+        <summary>为什么会这样判断</summary>
+        <div class="score-grid" id="theoryDetails"></div>
+      </details>
+
+      <div class="result-section">
+        <h3>可复制分析总结</h3>
+        <textarea id="summaryText" readonly></textarea>
+      </div>
+
+      <div class="result-actions">
+        <div class="feedback-card">
+          <h3>这个结果像你吗？</h3>
+          <div class="feedback-buttons">
+            <button class="feedback-button" type="button" data-feedback="非常像">👍 非常像</button>
+            <button class="feedback-button" type="button" data-feedback="一般">😐 一般</button>
+            <button class="feedback-button" type="button" data-feedback="不太像">👎 不太像</button>
+          </div>
+          <p id="feedbackMessage" class="feedback-message" aria-live="polite"></p>
+        </div>
+
+        <button class="secondary-button retest-button" id="retestButton" type="button">重新测试</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>本工具用于自我探索与内部交流，不作为唯一职业决策依据。</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
